@@ -1,0 +1,389 @@
+/* ==============================
+   1. ОСНОВНІ НАЛАШТУВАННЯ
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    min-width: 1060px;
+    min-height: 768px;
+
+    font-family: Verdana, Arial, sans-serif;
+    color: #FFFFFF;
+
+    /* Фонове зображення сторінки */
+    background-color: #080D0B;
+    background-image: url("images/background.jpg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+}
+
+
+/* ==============================
+   2. ЗАГАЛЬНИЙ КОНТЕЙНЕР
+================================ */
+
+.container {
+    width: 1067px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   3. ВЕРХНЯ ЧАСТИНА СТОРІНКИ
+================================ */
+
+.header {
+    height: 93px;
+    padding-top: 49px;
+    margin-bottom: 46px;
+}
+
+
+/* Логотип */
+
+.logo {
+    float: left;
+
+    display: flex;
+    align-items: flex-start;
+
+    margin-left: 2px;
+
+    color: #FFFFFF;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+/* Іконка логотипа */
+
+.logo img {
+    display: block;
+
+    width: 46px;
+    height: 44px;
+
+    object-fit: contain;
+
+    transition: none;
+}
+
+/* Текст логотипа */
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+
+    margin-left: 15px;
+
+    font-family: Verdana, Arial, sans-serif;
+    font-weight: bold;
+}
+
+.logo-text strong:first-child {
+    font-size: 29px;
+    line-height: 29px;
+}
+
+.logo-text strong:last-child {
+    font-size: 18px;
+    line-height: 17px;
+}
+
+
+/* Зміна кольору логотипа при наведенні */
+.logo {
+	color: #fff;
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: #F26522;
+}
+.logo:hover .logo-text,
+.logo:hover .loho-text strong {
+	color:#F26522;
+}
+.logo:hover img {
+    filter: brightness(0) saturate(100%)
+            invert(48%) sepia(94%)
+            saturate(1800%) hue-rotate(350deg)
+            brightness(99%) contrast(98%);
+}
+
+
+/* Контактна інформація */
+
+.contacts {
+    float: right;
+
+    margin-right: -7px;
+    padding-top: 4px;
+
+    text-align: right;
+
+    font-size: 18px;
+    line-height: 21px;
+}
+
+.contacts a {
+    display: block;
+
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+
+/* Очищення float */
+
+.clear {
+    clear: both;
+}
+
+
+/* ==============================
+   4. ОСНОВНІ КАРТКИ
+================================ */
+
+.tours {
+    width: 1063px;
+}
+
+/* Окрема картка */
+
+.tour-card {
+    float: left;
+
+    display: block;
+
+    width: 311px;
+    height: 244px;
+	margin: 0 0 54px;
+
+    color: #FFFFFF;
+    text-decoration: none;
+
+    text-align: center;
+}
+
+/* Відстань між трьома картками */
+
+.tour-card:nth-of-type(3n + 1),
+.tour-card:nth-of-type(3n + 2) {
+    margin-right: 65px;
+}
+
+.tour-card:nth-of-type(3n) {
+	margin-right: 0;
+}
+
+/* Відстань між рядами */
+
+.tour-card:nth-last-of-type(-n + 3) {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   5. ФОТОГРАФІЇ
+================================ */
+
+.tour-image {
+    position: relative;
+    width: 311px;
+    height: 203px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+}
+
+.tour-image img {
+    position: absolute;
+    top: 0;
+    left: 1px;
+    display: block;
+    width: 310px;
+    height: 203px;
+    object-fit: cover;
+}
+
+/* Тонке градієнтне обрамлення */
+.tour-image::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 1px;
+    width: 310px;
+    height: 203px;
+    pointer-events: none;
+
+    background:
+        linear-gradient(to right, #fff, #fff)
+            top left / 100% 2px no-repeat,
+
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.75) 50%,
+            rgba(255, 255, 255, 0) 100%
+        ) top left / 2px 100% no-repeat,
+
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.75) 50%,
+            rgba(255, 255, 255, 0) 100%
+        ) top right / 2px 100% no-repeat;
+}
+
+/* ==============================
+   6. НАЗВИ КАТЕГОРІЙ
+================================ */
+
+.tour-card h2 {
+    margin: 13px 0 0;
+
+    color: #FFFFFF;
+
+    font-size: 18px;
+    font-weight: normal;
+    line-height: 22px;
+
+    text-align: center;
+
+    transition: color 0.3s ease;
+}
+
+
+/* Помаранчевий колір при наведенні */
+
+.tour-card:hover h2 {
+    color: #F26522;
+}
+
+
+/* ==============================
+   7. ПОМАРАНЧЕВИЙ БЛОК HOVER
+================================ */
+
+.tour-hover {
+    position: absolute;
+
+    z-index: 3;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+
+    background-color: #F26522;
+
+    color: #FFFFFF;
+
+    /* Початковий прихований стан */
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(100%);
+
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+
+/* Поява блоку при наведенні */
+
+.tour-card:hover .tour-hover,
+.tour-card:focus .tour-hover {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* ==============================
+   8. ЦІНА
+================================ */
+
+.price {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+.price span {
+    font-size: 11px;
+    line-height: 13px;
+}
+
+.price strong {
+    font-size: 20px;
+    font-weight: normal;
+    line-height: 22px;
+}
+
+
+/* ==============================
+   9. VIEW DETAILS ТА СТРІЛОЧКА
+================================ */
+
+.view-details {
+    display: flex;
+    align-items: center;
+	align-self: flex-end;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+/* Стрілочка через псевдоелемент */
+
+.view-details::after {
+    content: "\203A";
+
+    display: inline-block;
+
+    margin-left: 14px;
+
+    font-size: 24px;
+    line-height: 20px;
+}
+
+
+/* ==============================
+   10. FOOTER
+================================ */
+
+.footer {
+    clear: both;
+
+    margin-top: 53px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    line-height: 18px;
+
+    text-align: center;
+}
